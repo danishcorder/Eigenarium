@@ -107,7 +107,7 @@ textarea,input[type=number],#txt-in{width:100%;max-width:100%;background:var(--b
 
 #bgfx{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:1}
 .view{background-size:1400px auto;background-repeat:repeat-y;background-position:center top}
-@media (max-width:800px),(pointer:coarse){.view{background-attachment:scroll}.view p,.view li{text-shadow:none}.card{transition:none}.card:hover{transform:none;box-shadow:none}.ph h1{animation:none}#bgfx{opacity:.8}.au i{filter:blur(48px)}.btn.p::after,.ic,.cube,.fw{animation:none!important}.dr{animation:none!important;stroke-dashoffset:0}}
+@media (max-width:800px),(pointer:coarse){.view{background-attachment:scroll}.view p,.view li{text-shadow:none}.card{transition:none}.card:hover{transform:none;box-shadow:none}.ph h1{animation:none}#bgfx{opacity:1}.au i{filter:blur(48px);animation-duration:10s}.btn.p::after,.ic,.cube,.fw{animation:none!important}.dr{animation:none!important;stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.ph h1{animation:none}.rv{opacity:1;transform:none;transition:none}}
 .card{transition:transform .25s,box-shadow .25s;background-size:cover;background-position:center}
 .card:hover{transform:translateY(-4px);box-shadow:0 12px 28px rgba(0,0,0,.2)}
@@ -1407,7 +1407,7 @@ const SH={swiss:(u,v)=>{const t=1.5*Math.PI*(1+2*u);return[t*Math.cos(t)/15,v*2-
 const MOB=matchMedia('(max-width:800px),(pointer:coarse)').matches;let DP=1;const cv=document.getElementById('bgfx'),cx=cv.getContext('2d');let pts=[],hue=170,ang=0,mx=0,run=0,W,H;
 function size(){DP=Math.min(devicePixelRatio||1,MOB?1:2);W=cv.width=innerWidth*DP;H=cv.height=innerHeight*DP}addEventListener('resize',()=>{size();frame()});size();
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth-.5});
-let lt=0,scr=0;addEventListener('scroll',()=>{scr=Date.now()},{passive:true});function frame(ts){if((MOB&&Date.now()-scr<250)||ts-lt<(MOB?50:33)){run=requestAnimationFrame(frame);return}lt=ts||0;cx.clearRect(0,0,W,H);ang+=MOB?.01:.006;const a=ang+mx*1.2,ca=Math.cos(a),sa=Math.sin(a),sc=Math.min(W,H)*.5,ox=W*.68,oy=H*.5;
+let lt=0,scr=0;addEventListener('scroll',()=>{scr=Date.now()},{passive:true});function frame(ts){if((MOB&&Date.now()-scr<250)||ts-lt<(MOB?50:33)){run=requestAnimationFrame(frame);return}lt=ts||0;cx.clearRect(0,0,W,H);ang+=MOB?.03:.006;const a=ang+mx*1.2,ca=Math.cos(a),sa=Math.sin(a),sc=Math.min(W,H)*.5,ox=W*.68,oy=H*.5;
  let pv=null;for(const p of pts){const x=p[0]*ca-p[2]*sa,z=p[0]*sa+p[2]*ca,f=2.6/(3.4-z),X=ox+x*sc*f,Y=oy+p[1]*sc*f;cx.globalAlpha=Math.max(.45,Math.min(1,.7+z*.35));cx.fillStyle=`hsl(${(hue+p[1]*40+360)%360} 90% 66%)`;cx.beginPath();cx.arc(X,Y,Math.max(1.5,3.6*f*DP),0,6.283);cx.fill();if(!MOB&&pv&&Math.hypot(X-pv[0],Y-pv[1])<46*DP){cx.globalAlpha=.3;cx.strokeStyle=cx.fillStyle;cx.lineWidth=1;cx.beginPath();cx.moveTo(pv[0],pv[1]);cx.lineTo(X,Y);cx.stroke()}pv=[X,Y]}
  run=(RM||window.__bgOff||document.hidden)?0:requestAnimationFrame(frame)}
 function apply(){const raw=location.hash.slice(1).split('/'),pg=PAGE[raw[0]]?raw[0]:'home',t=raw[0]==='topics'&&raw[1]?[...raw[1]].reduce((a,c)=>a+c.charCodeAt(0),0):0,m=PAGE[pg];
